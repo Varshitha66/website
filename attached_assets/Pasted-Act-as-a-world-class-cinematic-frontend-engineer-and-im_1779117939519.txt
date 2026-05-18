@@ -1,0 +1,717 @@
+Act as a world-class cinematic frontend engineer and immersive storytelling web developer.
+
+I need you to build a fullscreen Apple-style cinematic scroll-driven frame sequence website for a defense technology company called:
+
+# Advanced Active Chemical Threat Scanning (AACTS®)
+
+The implementation must use:
+
+* React
+* TypeScript
+* Vite
+* Tailwind CSS
+* Vanilla JavaScript logic for frame rendering
+* HTML5 Canvas
+* requestAnimationFrame
+* Lenis Smooth Scroll
+
+DO NOT use:
+
+* GSAP
+* Three.js
+* external animation libraries
+* video playback
+
+IMPORTANT:
+
+I already extracted BOTH videos into frame sequences.
+
+The website MUST render the image sequences frame-by-frame on a fullscreen `<canvas>` based on scroll progression.
+
+The effect must feel like:
+
+* Apple AirPods cinematic pages
+* Tesla storytelling websites
+* Awwwards immersive experiences
+* Hollywood defense-tech trailers
+
+The scrolling experience must feel:
+
+* cinematic
+* smooth
+* premium
+* inertial
+* immersive
+
+The website contains ONLY 2 fullscreen cinematic sections.
+
+---
+
+# FRAME ASSETS
+
+I have 2 folders containing extracted JPEG frames.
+
+## SECTION 1 — EXPLOSION SEQUENCE
+
+Folder:
+`/frames/explosion/`
+
+Files:
+
+```txt
+ezgif-frame-001.jpg
+ezgif-frame-002.jpg
+...
+ezgif-frame-XXX.jpg
+```
+
+This sequence represents the explosion cinematic.
+
+---
+
+## SECTION 2 — PRODUCT REVEAL SEQUENCE
+
+Folder:
+`/frames/product/`
+
+Files:
+
+```txt
+ezgif-frame-001.jpg
+ezgif-frame-002.jpg
+...
+ezgif-frame-XXX.jpg
+```
+
+This sequence represents the product reveal cinematic.
+
+---
+
+# CRITICAL IMPLEMENTATION REQUIREMENTS
+
+DO NOT use actual videos.
+
+Render ALL frames onto:
+
+```html
+<canvas>
+```
+
+using:
+
+```js
+context.drawImage()
+```
+
+The frame sequence must update based on:
+scroll percentage.
+
+The motion must feel:
+
+* smooth
+* continuous
+* cinematic
+* frame-perfect
+
+---
+
+# ROOT LAYOUT
+
+Create:
+
+```html
+<div id="app">
+```
+
+Background:
+Pure black.
+
+Use:
+
+```css
+background: #000;
+overflow-x: hidden;
+```
+
+---
+
+# GLOBAL SMOOTH SCROLLING
+
+Implement custom smooth scrolling using:
+
+```js
+requestAnimationFrame
+```
+
+Create cinematic inertial scrolling.
+
+The scroll should feel:
+
+* heavy
+* smooth
+* cinematic
+* Apple-like
+
+DO NOT use native abrupt scrolling.
+
+---
+
+# SECTION STRUCTURE
+
+The website contains ONLY:
+
+1. Explosion Storytelling Section
+2. Product Reveal Section
+
+No additional sections.
+
+---
+
+# SECTION 1 — EXPLOSION STORYTELLING
+
+Create:
+
+```html
+<section class="explosion-section">
+```
+
+Height:
+
+```css
+800vh
+```
+
+Inside:
+Create a sticky fullscreen canvas container.
+
+Example:
+
+```html
+<div class="sticky-container">
+  <canvas id="explosion-canvas"></canvas>
+</div>
+```
+
+---
+
+# CANVAS REQUIREMENTS
+
+The canvas MUST:
+
+* fill entire screen
+* width: 100vw
+* height: 100vh
+* position: sticky
+* top: 0
+
+Use CSS:
+
+```css
+canvas {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+}
+```
+
+DO NOT use JavaScript calculations for sizing.
+
+---
+
+# FRAME LOADING OPTIMIZATION
+
+IMPORTANT:
+
+DO NOT load all frames immediately.
+
+This is CRITICAL.
+
+---
+
+# REQUIRED LOADING STRATEGY
+
+1. Load Frame 1 immediately.
+2. Render first frame instantly.
+3. Use:
+
+```js
+requestIdleCallback()
+```
+
+to progressively preload remaining frames.
+
+Load frames in chunks of:
+10 frames at a time.
+
+This prevents:
+
+* blocking main thread
+* lag
+* stuttering
+* memory spikes
+
+---
+
+# FRAME RENDERING LOGIC
+
+Use:
+
+```js
+requestAnimationFrame()
+```
+
+for rendering.
+
+Map:
+scroll percentage → frame index
+
+Example:
+
+```js
+const frameIndex = Math.min(
+  totalFrames - 1,
+  Math.floor(scrollProgress * totalFrames)
+)
+```
+
+Then render using:
+
+```js
+context.drawImage(image, 0, 0)
+```
+
+The frame sequence MUST:
+
+* evolve continuously
+* never freeze
+* never jump abruptly
+* feel cinematic
+
+---
+
+# SECTION 1 — CONTENT BEHAVIOR
+
+IMPORTANT:
+
+The explosion frames continuously evolve underneath.
+
+The content overlays transition smoothly.
+
+The frames NEVER stop.
+
+The user must feel:
+they are controlling a cinematic explosion sequence.
+
+---
+
+# INITIAL VIEW REQUIREMENT
+
+IMPORTANT:
+
+At the FIRST VIEWPORT LOAD:
+
+The user MUST immediately see:
+
+* first explosion frame
+* highlighted cinematic content
+* immersive overlays
+* CTA button
+
+DO NOT show:
+empty black screen.
+
+---
+
+# SECTION 1 — CONTENT STYLING
+
+The content overlays ABOVE the canvas.
+
+Position:
+TOP CENTER
+
+Spacing:
+
+```css
+margin-top: 120px;
+```
+
+Wrap content inside cinematic glass container.
+
+Use:
+
+* backdrop blur
+* transparent black overlay
+* subtle border
+* glow shadows
+
+Example styling:
+
+```css
+background: rgba(0,0,0,0.15);
+backdrop-filter: blur(12px);
+border: 1px solid rgba(255,255,255,0.1);
+border-radius: 32px;
+```
+
+---
+
+# TEXT HIGHLIGHT EFFECT
+
+The text MUST remain highly visible over explosion frames.
+
+Apply:
+
+```css
+text-shadow:
+0 0 30px rgba(255,255,255,0.25),
+0 0 80px rgba(255,255,255,0.08);
+```
+
+Add cinematic overlay gradient behind content.
+
+---
+
+# SECTION 1 — SCROLL STORYTELLING
+
+IMPORTANT:
+
+The frame sequence continuously evolves.
+
+The following timestamps represent:
+CONTENT TRANSITIONS ONLY.
+
+NOT:
+frame stopping points.
+
+---
+
+# SCROLL SEGMENT 1
+
+Frames:
+0% → 33%
+
+Display:
+
+# Threats evolve faster than traditional systems.
+
+Subtext:
+
+“Chemical threats spread rapidly across critical infrastructure, creating devastating consequences for operations and public safety.”
+
+Animations:
+
+* fade up
+* blur reduction
+* cinematic stagger
+* tactical glow
+
+---
+
+# SCROLL SEGMENT 2
+
+Frames:
+33% → 66%
+
+The explosion continues evolving naturally.
+
+Smoothly transition content.
+
+Display:
+
+# Critical environments require intelligent protection.
+
+Subtext:
+
+“Airports, military zones, border control, shipping hubs, and public infrastructure remain vulnerable to hazardous chemical exposure.”
+
+Effects:
+
+* scanline sweep
+* intensified smoke
+* tactical glow
+
+---
+
+# SCROLL SEGMENT 3
+
+Frames:
+66% → 100%
+
+Explosion reaches cinematic climax.
+
+Reveal:
+
+# Advanced Active Chemical Threat Scanning (AACTS®)
+
+Subtext:
+
+“Redefining security with patented real-time chemical threat detection systems designed for critical environments.”
+
+Then reveal:
+
+“Committed to safeguarding lives and assets through intelligent active detection technologies.”
+
+Add CTA button:
+
+# Explore Now
+
+---
+
+# CONTENT TRANSITION RULE
+
+DO NOT abruptly replace content.
+
+Use overlapping transitions.
+
+Scene 1 fades while Scene 2 enters.
+
+Scene 2 fades while Scene 3 emerges.
+
+The explosion sequence continues evolving underneath continuously.
+
+---
+
+# SECTION 2 — PRODUCT REVEAL
+
+Create:
+
+```html
+<section class="product-section">
+```
+
+Height:
+
+```css
+700vh
+```
+
+Inside:
+Create another sticky fullscreen canvas.
+
+Example:
+
+```html
+<div class="sticky-container">
+  <canvas id="product-canvas"></canvas>
+</div>
+```
+
+---
+
+# PRODUCT FRAME SEQUENCE
+
+Render:
+`/frames/product/`
+
+using same frame rendering logic.
+
+The sequence must:
+
+* evolve continuously
+* remain cinematic
+* scrub smoothly
+
+---
+
+# SECTION 2 — LAYOUT BEHAVIOR
+
+IMPORTANT:
+
+The layout changes dynamically based on scroll progression.
+
+---
+
+# PRODUCT SEGMENT 1
+
+Frames:
+0% → 75%
+
+Content Position:
+LEFT SIDE
+
+Display:
+
+# AACTS® 3000
+
+Description:
+
+“The AACTS® 3000 is an advanced detection system built for the most demanding security environments.”
+
+Continue:
+
+“Deployed in high-risk settings, it excels in providing superior sampling and analytical capabilities.”
+
+Reveal progressively:
+
+* High-precision sampling and real-time analysis.
+* Integrated Ion Mobility Spectrometry (IMS).
+* Dynamic Detection Mode Switching (DDMS).
+* Robust environmental architecture.
+
+Each feature:
+
+* stagger reveal
+* fade upward
+* tactical glow
+
+---
+
+# PRODUCT SEGMENT 2
+
+Frames:
+75% → 100%
+
+The frame sequence continues naturally.
+
+Move content smoothly to:
+RIGHT SIDE
+
+Reveal:
+
+# Ion Mobility Spectrometry (IMS)
+
+Subtext:
+
+“Advanced IMS enables precise fast-switching threat detection capabilities.”
+
+Then reveal:
+
+## Real-Time Metrics Monitoring
+
+“Ensures continuous monitoring and rapid threat analysis.”
+
+Then reveal:
+
+## Onboard Diagnostics
+
+“Built-in diagnostics minimize operational downtime.”
+
+---
+
+# LAYOUT TRANSITION RULE
+
+The LEFT → RIGHT movement must use:
+
+* translateX
+* opacity
+* blur
+* stagger
+
+DO NOT:
+
+* abruptly jump
+* instantly reposition
+
+The transition must feel:
+cinematic and fluid.
+
+---
+
+# PARALLAX REQUIREMENTS
+
+Add layered parallax overlays:
+
+Layer 1:
+Canvas frames
+
+Layer 2:
+Dark overlay
+
+Layer 3:
+Smoke texture
+
+Layer 4:
+Noise/grain
+
+Layer 5:
+Content overlays
+
+Each moves at different speeds.
+
+This creates:
+
+* cinematic depth
+* immersive motion
+* tactical atmosphere
+
+---
+
+# PERFORMANCE REQUIREMENTS
+
+IMPORTANT:
+
+Use:
+
+```js
+requestAnimationFrame()
+```
+
+for rendering updates.
+
+Use:
+
+```js
+requestIdleCallback()
+```
+
+for background loading.
+
+Avoid:
+
+* layout thrashing
+* unnecessary reflows
+* blocking loops
+
+Maintain:
+60fps cinematic smoothness.
+
+---
+
+# RESPONSIVE REQUIREMENTS
+
+Mobile:
+
+* reduce parallax intensity
+* stack layouts vertically
+* maintain fullscreen canvas
+
+Tablet:
+
+* balanced cinematic composition
+
+Desktop:
+
+* full immersive storytelling
+
+---
+
+# ACCESSIBILITY
+
+Implement:
+
+* semantic HTML
+* keyboard focus states
+* prefers-reduced-motion support
+* WCAG AA contrast
+
+---
+
+# REQUIRED OUTPUT
+
+Generate complete production-ready code including:
+
+* index.html
+* styles.css
+* app.js
+* frame loading system
+* canvas rendering engine
+* smooth scroll system
+* content transition system
+* cinematic overlay system
+* responsive implementation
+
+Output:
+FULL PRODUCTION-READY CODE.
+
+The final experience must feel like:
+an immersive Hollywood defense-tech cinematic storytelling website powered entirely by scroll-controlled frame sequences.
