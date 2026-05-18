@@ -51,13 +51,50 @@
   }
 }
 
+/* ─── Keyframes ─────────────────────────────────────────── */
+@keyframes hudScan {
+  0%   { top: 8%;  opacity: 0; }
+  5%   { opacity: 0.55; }
+  95%  { opacity: 0.55; }
+  100% { top: 92%; opacity: 0; }
+}
+
+@keyframes tacSweep {
+  0%   { transform: translateX(-120%) skewX(-15deg); opacity: 0; }
+  8%   { opacity: 0.7; }
+  92%  { opacity: 0.7; }
+  100% { transform: translateX(220%) skewX(-15deg); opacity: 0; }
+}
+
+@keyframes blinkDot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+@keyframes ambientOrb {
+  0%, 100% { opacity: 0.06; transform: scale(1); }
+  50%       { opacity: 0.11; transform: scale(1.12); }
+}
+
+@keyframes cornerPulse {
+  0%, 100% { border-color: rgba(255,122,0,0.65); }
+  50%       { border-color: rgba(255,122,0,0.25); }
+}
+
+@keyframes edgeScan {
+  0%   { left: -30%; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { left: 130%; opacity: 0; }
+}
+
 /* ─── Noise grain ──────────────────────────────────────── */
 .noise-overlay {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 50;
-  opacity: 0.035;
+  opacity: 0.032;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 256px 256px;
 }
@@ -68,7 +105,7 @@
   inset: 0;
   pointer-events: none;
   z-index: 40;
-  background: radial-gradient(ellipse at 50% 40%, transparent 20%, rgba(0,0,0,0.75) 100%);
+  background: radial-gradient(ellipse at 50% 40%, transparent 20%, rgba(0,0,0,0.72) 100%);
 }
 
 /* ─── Scroll progress bar ──────────────────────────────── */
@@ -77,28 +114,50 @@
   top: 0;
   right: 0;
   width: 1px;
-  background: rgba(255,122,0,0.1);
+  background: rgba(255,122,0,0.08);
   height: 100vh;
   z-index: 200;
 }
-
 .progress-fill {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
   background: linear-gradient(to bottom, #FF7A00, #FFB347);
   transform-origin: top;
   transform: scaleY(0);
   box-shadow: 0 0 8px rgba(255,122,0,0.7);
 }
 
+/* ─── Cut-corner geometry ──────────────────────────────── */
+.cut-corner {
+  clip-path: polygon(
+    0 18px, 18px 0,
+    calc(100% - 18px) 0, 100% 18px,
+    100% calc(100% - 18px), calc(100% - 18px) 100%,
+    18px 100%, 0 calc(100% - 18px)
+  );
+}
+.cut-corner-sm {
+  clip-path: polygon(
+    0 10px, 10px 0,
+    calc(100% - 10px) 0, 100% 10px,
+    100% calc(100% - 10px), calc(100% - 10px) 100%,
+    10px 100%, 0 calc(100% - 10px)
+  );
+}
+.cut-corner-lg {
+  clip-path: polygon(
+    0 28px, 28px 0,
+    calc(100% - 28px) 0, 100% 28px,
+    100% calc(100% - 28px), calc(100% - 28px) 100%,
+    28px 100%, 0 calc(100% - 28px)
+  );
+}
+
 /* ─── Text helpers ─────────────────────────────────────── */
 .text-glow {
   text-shadow: 0 2px 20px rgba(0,0,0,0.55), 0 0 60px rgba(0,0,0,0.3);
 }
-
 .text-glow-primary {
   text-shadow: 0 0 24px rgba(255,122,0,0.55), 0 0 60px rgba(255,122,0,0.2);
 }
@@ -120,13 +179,43 @@
   box-shadow: 0 0 8px rgba(255,122,0,0.4);
 }
 
-/* ─── Equipment card hover ─────────────────────────────── */
+/* ─── HUD scan line ────────────────────────────────────── */
+.hud-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255,122,0,0.45) 20%, rgba(255,179,71,0.6) 50%, rgba(255,122,0,0.45) 80%, transparent);
+  box-shadow: 0 0 12px rgba(255,122,0,0.4);
+  animation: hudScan 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ─── HUD blink dot ────────────────────────────────────── */
+.hud-blink {
+  animation: blinkDot 2s ease-in-out infinite;
+}
+
+/* ─── Ambient orb ──────────────────────────────────────── */
+.ambient-orb {
+  animation: ambientOrb 5s ease-in-out infinite;
+}
+
+/* ─── Equipment card ────────────────────────────────────── */
+.eq-card-outer {
+  filter: drop-shadow(0 20px 60px rgba(255,122,0,0.08));
+  transition: filter 0.4s ease;
+}
+.eq-card-outer:hover {
+  filter: drop-shadow(0 30px 100px rgba(255,122,0,0.22));
+}
+
 .eq-card {
   position: relative;
   overflow: hidden;
-  height: 520px;
+  height: 620px;
   cursor: pointer;
-  background: #0B0B0B;
+  background: #0a0a0a;
 }
 
 .eq-card img {
@@ -135,74 +224,101 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
-
 .eq-card:hover img {
-  transform: scale(1.08);
+  transform: scale(1.12);
 }
 
 .eq-card .card-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);
-  transition: opacity 0.4s ease;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.1) 70%, transparent 100%);
 }
 
 .eq-card .card-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 100%, rgba(255,122,0,0.12) 0%, transparent 65%);
+  background: radial-gradient(circle at 50% 110%, rgba(255,122,0,0.18) 0%, transparent 60%);
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.45s ease;
 }
+.eq-card:hover .card-glow { opacity: 1; }
 
-.eq-card:hover .card-glow {
-  opacity: 1;
-}
-
-.eq-card .card-edge {
+/* Tactical sweep light on hover */
+.eq-card .card-sweep {
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(255,122,0,0);
-  transition: border-color 0.4s ease, box-shadow 0.4s ease;
-}
-
-.eq-card:hover .card-edge {
-  border-color: rgba(255,122,0,0.22);
-  box-shadow: inset 0 0 40px rgba(255,122,0,0.06), 0 20px 80px rgba(255,122,0,0.18);
-}
-
-.eq-card .card-title {
-  position: absolute;
-  bottom: 28px;
-  left: 28px;
-  right: 28px;
-  z-index: 10;
-}
-
-/* ─── Applications panel hover ─────────────────────────── */
-.app-panel {
-  position: relative;
-  padding: 80px 6vw;
-  border-top: 1px solid rgba(255,255,255,0.05);
-  transition: background 0.4s ease;
   overflow: hidden;
 }
-
-.app-panel::before {
+.eq-card .card-sweep::after {
   content: '';
   position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 0% 50%, rgba(255,122,0,0.04) 0%, transparent 60%);
+  top: -50%;
+  left: -30%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(105deg, transparent, rgba(255,255,255,0.04), transparent);
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.1s ease;
 }
-
-.app-panel:hover::before {
+.eq-card:hover .card-sweep::after {
   opacity: 1;
+  animation: tacSweep 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-.app-panel.right::before {
-  background: radial-gradient(ellipse at 100% 50%, rgba(255,122,0,0.04) 0%, transparent 60%);
+/* Corner brackets */
+.eq-card .corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  z-index: 12;
+  transition: border-color 0.35s ease;
+}
+.eq-card .corner-tl { top: 14px; left: 14px; border-top: 1.5px solid rgba(255,122,0,0.6); border-left: 1.5px solid rgba(255,122,0,0.6); }
+.eq-card .corner-tr { top: 14px; right: 14px; border-top: 1.5px solid rgba(255,122,0,0.6); border-right: 1.5px solid rgba(255,122,0,0.6); }
+.eq-card .corner-bl { bottom: 14px; left: 14px; border-bottom: 1.5px solid rgba(255,122,0,0.6); border-left: 1.5px solid rgba(255,122,0,0.6); }
+.eq-card .corner-br { bottom: 14px; right: 14px; border-bottom: 1.5px solid rgba(255,122,0,0.6); border-right: 1.5px solid rgba(255,122,0,0.6); }
+.eq-card:hover .corner { border-color: rgba(255,122,0,0.95); }
+
+/* Bottom edge scan line on cards */
+.eq-card .card-edge-scan {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  overflow: hidden;
+  z-index: 8;
+}
+.eq-card .card-edge-scan::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, #FF7A00, transparent);
+  box-shadow: 0 0 12px rgba(255,122,0,0.8);
+  animation: edgeScan 3.5s ease-in-out infinite;
+}
+
+.eq-card .card-title { position: absolute; bottom: 0; left: 0; right: 0; z-index: 10; }
+
+/* ─── Application panels ───────────────────────────────── */
+.app-panel {
+  position: relative;
+  padding: 88px 6vw;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  overflow: hidden;
+  transition: background 0.4s ease;
+}
+.app-panel::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 6vw;
+  right: 6vw;
+  height: 1px;
+  background: linear-gradient(to right, rgba(255,122,0,0.12), transparent, rgba(255,122,0,0.06));
 }
