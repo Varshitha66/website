@@ -7,35 +7,35 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: #000000;
+  --color-background: #050505;
   --color-foreground: #ffffff;
-  --color-primary: #B7FF5E;
+  --color-primary: #FF7A00;
   --color-primary-foreground: #000000;
-  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border: rgba(255,122,0,0.12);
   --font-sans: "Space Grotesk", sans-serif;
   --font-body: "Inter", sans-serif;
 }
 
 :root, .dark {
-  --background: 0 0% 0%;
+  --background: 0 0% 2%;
   --foreground: 0 0% 100%;
-  --primary: 82 100% 68%;
+  --primary: 29 100% 50%;
   --primary-foreground: 0 0% 0%;
-  --border: 0 0% 20%;
+  --border: 29 100% 50%;
   --card: 0 0% 5%;
   --card-foreground: 0 0% 100%;
   --popover: 0 0% 5%;
   --popover-foreground: 0 0% 100%;
-  --secondary: 0 0% 15%;
+  --secondary: 0 0% 12%;
   --secondary-foreground: 0 0% 100%;
   --muted: 0 0% 10%;
-  --muted-foreground: 0 0% 70%;
-  --accent: 82 100% 68%;
+  --muted-foreground: 0 0% 65%;
+  --accent: 29 100% 50%;
   --accent-foreground: 0 0% 0%;
   --destructive: 0 100% 50%;
   --destructive-foreground: 0 0% 100%;
-  --input: 0 0% 20%;
-  --ring: 82 100% 68%;
+  --input: 0 0% 15%;
+  --ring: 29 100% 50%;
   --radius: 0.5rem;
 }
 
@@ -43,7 +43,7 @@
   * { box-sizing: border-box; }
 
   body {
-    background-color: #000000;
+    background-color: #050505;
     color: #ffffff;
     font-family: var(--font-sans);
     overscroll-behavior: none;
@@ -51,7 +51,7 @@
   }
 }
 
-/* ─── Noise grain overlay ─────────────────────────────── */
+/* ─── Noise grain ──────────────────────────────────────── */
 .noise-overlay {
   position: fixed;
   inset: 0;
@@ -62,22 +62,22 @@
   background-size: 256px 256px;
 }
 
-/* ─── Vignette ────────────────────────────────────────── */
+/* ─── Vignette ─────────────────────────────────────────── */
 .vignette {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 40;
-  background: radial-gradient(ellipse at 50% 40%, transparent 20%, rgba(0,0,0,0.72) 100%);
+  background: radial-gradient(ellipse at 50% 40%, transparent 20%, rgba(0,0,0,0.75) 100%);
 }
 
-/* ─── Scroll progress bar ─────────────────────────────── */
+/* ─── Scroll progress bar ──────────────────────────────── */
 .progress-bar {
   position: fixed;
   top: 0;
   right: 0;
   width: 1px;
-  background: rgba(255,255,255,0.08);
+  background: rgba(255,122,0,0.1);
   height: 100vh;
   z-index: 200;
 }
@@ -88,31 +88,121 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: #B7FF5E;
+  background: linear-gradient(to bottom, #FF7A00, #FFB347);
   transform-origin: top;
   transform: scaleY(0);
-  box-shadow: 0 0 6px rgba(183,255,94,0.6);
+  box-shadow: 0 0 8px rgba(255,122,0,0.7);
 }
 
-/* ─── Cinematic text shadow ───────────────────────────── */
-.text-cinematic {
-  text-shadow:
-    0 2px 20px rgba(0,0,0,0.55),
-    0 0 80px rgba(0,0,0,0.35);
-}
-
-/* ─── Accent glow text ────────────────────────────────── */
-.text-glow-accent {
-  text-shadow:
-    0 0 20px rgba(183,255,94,0.55),
-    0 0 60px rgba(183,255,94,0.2);
-}
-
-/* ─── Legacy aliases (still used in ProductSection) ──── */
+/* ─── Text helpers ─────────────────────────────────────── */
 .text-glow {
   text-shadow: 0 2px 20px rgba(0,0,0,0.55), 0 0 60px rgba(0,0,0,0.3);
 }
 
 .text-glow-primary {
-  text-shadow: 0 0 20px rgba(183,255,94,0.5), 0 0 50px rgba(183,255,94,0.2);
+  text-shadow: 0 0 24px rgba(255,122,0,0.55), 0 0 60px rgba(255,122,0,0.2);
+}
+
+/* ─── Section label ────────────────────────────────────── */
+.section-label {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #FF7A00;
+  text-shadow: 0 0 20px rgba(255,122,0,0.4);
+}
+
+/* ─── Orange accent line ───────────────────────────────── */
+.accent-line {
+  height: 1px;
+  background: linear-gradient(to right, #FF7A00, transparent);
+  box-shadow: 0 0 8px rgba(255,122,0,0.4);
+}
+
+/* ─── Equipment card hover ─────────────────────────────── */
+.eq-card {
+  position: relative;
+  overflow: hidden;
+  height: 520px;
+  cursor: pointer;
+  background: #0B0B0B;
+}
+
+.eq-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.eq-card:hover img {
+  transform: scale(1.08);
+}
+
+.eq-card .card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);
+  transition: opacity 0.4s ease;
+}
+
+.eq-card .card-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 100%, rgba(255,122,0,0.12) 0%, transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.eq-card:hover .card-glow {
+  opacity: 1;
+}
+
+.eq-card .card-edge {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255,122,0,0);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.eq-card:hover .card-edge {
+  border-color: rgba(255,122,0,0.22);
+  box-shadow: inset 0 0 40px rgba(255,122,0,0.06), 0 20px 80px rgba(255,122,0,0.18);
+}
+
+.eq-card .card-title {
+  position: absolute;
+  bottom: 28px;
+  left: 28px;
+  right: 28px;
+  z-index: 10;
+}
+
+/* ─── Applications panel hover ─────────────────────────── */
+.app-panel {
+  position: relative;
+  padding: 80px 6vw;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.4s ease;
+  overflow: hidden;
+}
+
+.app-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 0% 50%, rgba(255,122,0,0.04) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.app-panel:hover::before {
+  opacity: 1;
+}
+
+.app-panel.right::before {
+  background: radial-gradient(ellipse at 100% 50%, rgba(255,122,0,0.04) 0%, transparent 60%);
 }

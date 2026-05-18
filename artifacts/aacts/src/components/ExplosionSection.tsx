@@ -221,9 +221,9 @@ export function ExplosionSection({ sectionRef, progressRef }: ExplosionSectionPr
                 fontSize: "11px",
                 letterSpacing: "0.22em",
                 textTransform: "uppercase",
-                color: "#B7FF5E",
+                color: "#FF7A00",
                 marginBottom: "24px",
-                textShadow: "0 0 20px rgba(183,255,94,0.4)",
+                textShadow: "0 0 20px rgba(255,122,0,0.4)",
               }}
             >
               Introducing
@@ -236,7 +236,7 @@ export function ExplosionSection({ sectionRef, progressRef }: ExplosionSectionPr
               }}
             >
               Advanced Active Chemical<br />
-              <span style={{ color: "#B7FF5E", textShadow: "0 0 30px rgba(183,255,94,0.5), 0 0 80px rgba(183,255,94,0.2)" }}>
+              <span style={{ color: "#FF7A00", textShadow: "0 0 30px rgba(255,122,0,0.5), 0 0 80px rgba(255,122,0,0.2)" }}>
                 Threat Scanning
               </span>
             </h1>

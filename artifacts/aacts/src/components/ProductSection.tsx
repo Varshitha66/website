@@ -102,9 +102,9 @@ export function ProductSection({ sectionRef, progressRef }: ProductSectionProps)
     fontSize: "11px",
     letterSpacing: "0.22em",
     textTransform: "uppercase",
-    color: "#B7FF5E",
+    color: "#FF7A00",
     marginBottom: "16px",
-    textShadow: "0 0 20px rgba(183,255,94,0.4)",
+    textShadow: "0 0 20px rgba(255,122,0,0.4)",
   };
 
   const titleStyle: React.CSSProperties = {
@@ -228,8 +228,8 @@ export function ProductSection({ sectionRef, progressRef }: ProductSectionProps)
                       height: "6px",
                       borderRadius: "50%",
                       flexShrink: 0,
-                      background: "#B7FF5E",
-                      boxShadow: "0 0 10px rgba(183,255,94,0.8)",
+                      background: "#FF7A00",
+                      boxShadow: "0 0 10px rgba(255,122,0,0.8)",
                     }}
                   />
                   {label}

@@ -1,6 +1,9 @@
 import { useRef, useEffect } from "react";
 import { ExplosionSection } from "../components/ExplosionSection";
 import { ProductSection } from "../components/ProductSection";
+import { EquipmentSection } from "../components/EquipmentSection";
+import { ApplicationsSection } from "../components/ApplicationsSection";
+import { Footer } from "../components/Footer";
 import { Navbar } from "../components/Navbar";
 
 export default function Home() {
@@ -35,7 +38,6 @@ export default function Home() {
         : 0;
     };
 
-    // RAF loop to keep progress bar smooth
     let raf = 0;
     const tick = () => {
       if (progressFillRef.current) {
@@ -55,19 +57,20 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="relative w-full bg-black">
+    <div className="relative w-full" style={{ background: "#050505" }}>
       <Navbar />
-
       <div className="noise-overlay" />
       <div className="vignette" />
 
-      {/* Scroll progress bar */}
       <div className="progress-bar">
-        <div ref={progressFillRef} className="progress-fill" style={{ transform: "scaleY(0)" }} />
+        <div ref={progressFillRef} className="progress-fill" />
       </div>
 
       <ExplosionSection sectionRef={s1SectionRef} progressRef={s1ProgressRef} />
       <ProductSection sectionRef={s2SectionRef} progressRef={s2ProgressRef} />
+      <EquipmentSection />
+      <ApplicationsSection />
+      <Footer />
     </div>
   );
 }

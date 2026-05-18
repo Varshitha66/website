@@ -1,0 +1,708 @@
+# PREMIUM CINEMATIC UI EXPANSION — SECTION 3, APPLICATIONS, ADVANCED NAVBAR & FOOTER
+
+Enhance the website into a full cinematic defense-tech product experience.
+
+The styling must feel:
+
+* futuristic
+* premium
+* tactical
+* cinematic
+* extraordinary
+* luxurious
+* militarized
+* immersive
+
+The visual language should combine:
+
+* Apple cinematic elegance
+* Anduril defense-tech aesthetics
+* Tesla product storytelling
+* cyberpunk tactical lighting
+* Awwwards Site of the Day quality
+
+IMPORTANT:
+
+Introduce a premium:
+
+* neon orangish tactical glow theme
+* cinematic gradients
+* glowing UI accents
+* advanced navbar
+* premium footer
+* immersive section transitions
+
+The entire experience must feel:
+like a next-generation military-tech interface.
+
+---
+
+# UPDATED COLOR SYSTEM
+
+Primary Background:
+
+```css
+#050505
+```
+
+Secondary Background:
+
+```css
+#0B0B0B
+```
+
+Primary Accent:
+
+```css
+#FF7A00
+```
+
+Secondary Neon Orange:
+
+```css
+#FFB347
+```
+
+Glow Accent:
+
+```css
+rgba(255,122,0,0.25)
+```
+
+Highlight Accent:
+
+```css
+#FFD28A
+```
+
+Text Primary:
+
+```css
+#FFFFFF
+```
+
+Text Secondary:
+
+```css
+rgba(255,255,255,0.68)
+```
+
+---
+
+# GLOBAL VISUAL ENHANCEMENT
+
+Add:
+
+* cinematic orange glows
+* tactical gradient overlays
+* subtle moving radial gradients
+* glowing edge highlights
+* orange scanline accents
+* animated lighting passes
+* dark metallic atmosphere
+
+The website should feel:
+like a futuristic explosive detection command center.
+
+---
+
+# ADVANCED PREMIUM NAVBAR
+
+Completely redesign the navbar.
+
+The navbar must feel:
+
+* cinematic
+* luxury-tech
+* futuristic
+* tactical
+* immersive
+
+NOT:
+simple minimal navigation.
+
+---
+
+# NAVBAR DESIGN
+
+Fixed top navbar.
+
+Use:
+
+```css
+padding: 24px 48px;
+```
+
+Navbar background:
+
+```css
+background:
+linear-gradient(
+to bottom,
+rgba(0,0,0,0.65),
+rgba(0,0,0,0.08)
+);
+
+backdrop-filter: blur(12px);
+```
+
+Add:
+
+* subtle orange glow border
+* animated glow streak
+* cinematic metallic shine
+
+Bottom border:
+
+```css
+border-bottom:
+1px solid rgba(255,122,0,0.12);
+```
+
+---
+
+# NAVBAR LEFT
+
+Display:
+
+# AACTS®
+
+Subtext:
+
+```txt
+Advanced Active Chemical Threat Scanning
+```
+
+Brand styling:
+
+```css
+font-family: 'Space Grotesk';
+font-size: 22px;
+font-weight: 700;
+letter-spacing: -0.05em;
+```
+
+Add glowing accent:
+
+```css
+text-shadow:
+0 0 20px rgba(255,122,0,0.35);
+```
+
+Subtext:
+
+```css
+font-size: 10px;
+letter-spacing: 0.24em;
+text-transform: uppercase;
+opacity: 0.55;
+```
+
+---
+
+# NAVBAR CENTER MENU
+
+Add premium navigation:
+
+* Technology
+* Systems
+* Security
+* Applications
+* Innovation
+
+Each item:
+
+```css
+font-size: 12px;
+font-weight: 500;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+```
+
+Hover effects:
+
+* orange underline glow
+* opacity increase
+* soft neon highlight
+* subtle translateY motion
+
+---
+
+# NAVBAR RIGHT CTA
+
+Button:
+
+# Explore Systems
+
+Use:
+
+```css
+background:
+linear-gradient(
+135deg,
+rgba(255,122,0,0.18),
+rgba(255,179,71,0.08)
+);
+
+border:
+1px solid rgba(255,122,0,0.22);
+
+backdrop-filter: blur(10px);
+```
+
+Hover:
+
+* orange glow expansion
+* subtle scaling
+* intensified neon border
+
+---
+
+# HERO SECTION ENHANCEMENT
+
+The hero storytelling must feel:
+massive and cinematic.
+
+The explosion sequence should visually communicate:
+
+1. explosive danger
+2. vulnerable operational environments
+3. intelligent detection solution
+
+The content transitions must feel:
+editorial and emotional.
+
+---
+
+# HERO TYPOGRAPHY
+
+Main headings:
+
+```css
+font-size: clamp(58px, 6vw, 96px);
+line-height: 0.92;
+letter-spacing: -0.06em;
+font-weight: 700;
+```
+
+Add:
+
+```css
+text-shadow:
+0 0 60px rgba(255,122,0,0.18);
+```
+
+Subtext:
+
+```css
+font-size: 17px;
+line-height: 1.8;
+max-width: 720px;
+```
+
+---
+
+# HERO CONTENT PROGRESSION
+
+The storytelling must feel like:
+a cinematic escalation.
+
+---
+
+# SCENE 1 — EXPLOSIVE EFFECTS
+
+Theme:
+danger and destruction.
+
+Visual overlays:
+
+* burning orange gradients
+* smoke distortion
+* ember glow
+* cinematic shockwave flashes
+
+Text:
+
+# Threats evolve faster than traditional systems.
+
+---
+
+# SCENE 2 — MAJOR VULNERABLE AREAS
+
+Theme:
+critical infrastructure exposure.
+
+Add:
+
+* tactical scan grids
+* animated data overlays
+* glowing target indicators
+
+Text:
+
+# Critical environments require intelligent protection.
+
+---
+
+# SCENE 3 — THE SOLUTION
+
+Theme:
+advanced futuristic protection.
+
+Add:
+
+* orange pulse lighting
+* tactical HUD overlays
+* glowing detection graphics
+
+Text:
+
+# Advanced Active Chemical Threat Scanning (AACTS®)
+
+This reveal should feel:
+heroic and futuristic.
+
+---
+
+# SECTION 3 — EQUIPMENT SHOWCASE
+
+Add a brand-new cinematic section.
+
+Theme:
+premium defense-tech product gallery.
+
+Background:
+dark metallic gradients with orange glow accents.
+
+---
+
+# SECTION 3 LAYOUT
+
+Create:
+4 premium cinematic cards.
+
+Grid:
+
+```css
+grid-template-columns:
+repeat(2, 1fr);
+```
+
+Gap:
+
+```css
+32px
+```
+
+Each card:
+
+* massive
+* cinematic
+* immersive
+* glowing
+* hover reactive
+
+---
+
+# CARD IMAGES
+
+Use EXACT images:
+
+## Aspiration Sample Card
+
+```txt
+https://ik.imagekit.io/jxuol7kjt/SAMPLECARD1.png?updatedAt=1725873384833
+```
+
+## High Volume Sampler
+
+```txt
+https://ik.imagekit.io/jxuol7kjt/RGS.png?updatedAt=1725873368249
+```
+
+## Hand Held Sampling System
+
+```txt
+https://ik.imagekit.io/d9wt8plt0/hh.png?updatedAt=1727107551161
+```
+
+## Aspiration Card Cleaner
+
+```txt
+https://ik.imagekit.io/jxuol7kjt/CLEANER.png?updatedAt=1725873349673
+```
+
+---
+
+# CARD DESIGN
+
+The IMAGE must occupy ENTIRE card.
+
+Use:
+
+```css
+object-fit: cover;
+```
+
+Card height:
+
+```css
+520px
+```
+
+Add:
+
+* cinematic gradient overlays
+* orange glow reflections
+* hover zoom
+* lighting sweeps
+* tactical edge glow
+
+---
+
+# CARD TITLE POSITION
+
+Position:
+BOTTOM LEFT
+
+Use:
+
+```css
+position: absolute;
+bottom: 28px;
+left: 28px;
+```
+
+Typography:
+
+```css
+font-size: 28px;
+font-weight: 600;
+letter-spacing: -0.03em;
+```
+
+Add:
+
+```css
+text-shadow:
+0 0 20px rgba(0,0,0,0.6);
+```
+
+---
+
+# CARD HOVER EFFECTS
+
+On hover:
+
+* image scales to 1.08
+* orange glow intensifies
+* cinematic lighting sweep passes
+* card slightly lifts upward
+
+Add:
+
+```css
+box-shadow:
+0 20px 80px rgba(255,122,0,0.18);
+```
+
+---
+
+# APPLICATIONS SECTION
+
+Add an ultra-premium applications section.
+
+This section should feel:
+
+* tactical
+* editorial
+* cinematic
+* futuristic
+
+NOT:
+simple cards.
+
+---
+
+# APPLICATIONS LAYOUT
+
+Create:
+alternating cinematic panels.
+
+Each panel:
+
+* full width
+* huge typography
+* tactical accent lines
+* cinematic gradients
+* glowing indicators
+
+Add:
+
+* animated orange scanlines
+* tactical grid overlays
+* subtle motion blur transitions
+
+---
+
+# APPLICATIONS CONTENT
+
+Include ALL the following sections:
+
+---
+
+# AIRPORTS & SEAPORTS
+
+“Our Advanced Active Chemical Threat Scanning (AACTS®) systems provide airports, seaports, and other critical infrastructure with reliable solutions for detecting hazardous materials…”
+
+---
+
+# MAIL & SHIPPING
+
+“Anika Sterilis offers advanced detection technologies for screening mail and packages in shipping centers…”
+
+---
+
+# GOVERNMENT & PUBLIC FACILITIES
+
+“High-performance detection systems provide essential security for government agencies and public facilities…”
+
+---
+
+# MILITARY & LAW ENFORCEMENT
+
+“Our AACTS® systems are crucial for military and law enforcement agencies…”
+
+---
+
+# CORRECTIONAL FACILITIES
+
+“Correctional facilities benefit from our state-of-the-art detection systems…”
+
+---
+
+# CUSTOMS & BORDER CONTROL
+
+“At customs and border control, our advanced detection systems support high-risk security operations…”
+
+---
+
+# NATIONAL DEFENSE PROCUREMENT
+
+“Defense ministries are responsible for securing cutting-edge technology to safeguard national security…”
+
+---
+
+# OPERATIONAL SECURITY
+
+“Our AACTS® systems are essential for military base security and operational readiness…”
+
+---
+
+# STRATEGIC DEFENSE INNOVATION
+
+“Anika Sterilis partners with defense ministries to innovate and enhance detection capabilities…”
+
+---
+
+# APPLICATION PANEL STYLING
+
+Use:
+
+* alternating left/right layouts
+* oversized headings
+* glowing orange tactical lines
+* dark cinematic gradients
+* editorial spacing
+
+Hover:
+
+* subtle glow activation
+* lighting expansion
+* tactical pulse
+
+---
+
+# PREMIUM FOOTER
+
+Add a cinematic futuristic footer.
+
+The footer must feel:
+
+* premium
+* immersive
+* cinematic
+* military-tech
+
+---
+
+# FOOTER BACKGROUND
+
+Use:
+
+```css
+background:
+linear-gradient(
+to top,
+rgba(255,122,0,0.08),
+rgba(0,0,0,1)
+);
+```
+
+Add:
+
+* tactical glow accents
+* cinematic grid
+* subtle orange pulse lighting
+
+---
+
+# FOOTER CONTENT
+
+Left:
+
+# AACTS®
+
+Subtext:
+
+```txt
+Advanced Active Chemical Threat Scanning
+```
+
+Center:
+Navigation links.
+
+Right:
+
+* Contact
+* Security
+* Innovation
+* Defense Technology
+
+Bottom:
+
+```txt
+© 2026 AACTS®. All rights reserved.
+```
+
+---
+
+# FINAL EXPERIENCE GOAL
+
+The final website must feel like:
+an extraordinary futuristic cinematic defense-tech platform.
+
+The experience should combine:
+
+* cinematic storytelling
+* explosive visuals
+* tactical UI
+* premium typography
+* glowing orange futuristic aesthetics
+* immersive interactions
+
+The user should feel:
+they entered a next-generation defense intelligence system.
+
+The entire UI must feel:
+luxurious, immersive, futuristic, tactical, and worthy of an Awwwards Site of the Day.

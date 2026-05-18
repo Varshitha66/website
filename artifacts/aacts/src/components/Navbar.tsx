@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-const NAV_LINKS = ["Technology", "Systems", "Detection", "Security", "Innovation"];
+const NAV_LINKS = ["Technology", "Systems", "Security", "Applications", "Innovation"];
 
 export function Navbar() {
   const navRef = useRef<HTMLElement>(null);
@@ -8,9 +8,9 @@ export function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       if (!navRef.current) return;
-      const t = Math.min(1, window.scrollY / 300);
+      const t = Math.min(1, window.scrollY / 250);
       navRef.current.style.opacity = t.toString();
-      navRef.current.style.pointerEvents = t > 0.1 ? "auto" : "none";
+      navRef.current.style.pointerEvents = t > 0.08 ? "auto" : "none";
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
@@ -29,35 +29,37 @@ export function Navbar() {
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        padding: "28px 48px",
-        backdropFilter: "blur(8px)",
-        WebkitBackdropFilter: "blur(8px)",
-        background: "rgba(0,0,0,0.08)",
+        padding: "24px 48px",
+        background: "linear-gradient(to bottom, rgba(0,0,0,0.72), rgba(0,0,0,0.06))",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        borderBottom: "1px solid rgba(255,122,0,0.12)",
         opacity: 0,
         pointerEvents: "none",
       }}
     >
       {/* Brand */}
-      <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
         <div
           style={{
             fontFamily: "'Space Grotesk', sans-serif",
-            fontWeight: 600,
-            fontSize: "20px",
-            letterSpacing: "-0.04em",
+            fontWeight: 700,
+            fontSize: "22px",
+            letterSpacing: "-0.05em",
             color: "#fff",
             lineHeight: 1,
+            textShadow: "0 0 20px rgba(255,122,0,0.35)",
           }}
         >
-          AACTS<sup style={{ fontSize: "11px", verticalAlign: "super" }}>®</sup>
+          AACTS<sup style={{ fontSize: "10px", verticalAlign: "super", marginLeft: "1px" }}>®</sup>
         </div>
         <div
           style={{
             fontFamily: "'Inter', sans-serif",
-            fontSize: "11px",
-            letterSpacing: "0.18em",
+            fontSize: "10px",
+            letterSpacing: "0.24em",
             textTransform: "uppercase",
-            color: "rgba(255,255,255,0.55)",
+            color: "rgba(255,255,255,0.48)",
             fontWeight: 400,
             lineHeight: 1,
           }}
@@ -66,14 +68,10 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Center links — hidden on small screens */}
+      {/* Center nav */}
       <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "32px",
-        }}
         className="hidden md:flex"
+        style={{ display: "flex", alignItems: "center", gap: "32px" }}
       >
         {NAV_LINKS.map((label) => (
           <button
@@ -87,46 +85,60 @@ export function Navbar() {
               fontWeight: 500,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
-              color: "rgba(255,255,255,0.72)",
-              transition: "color 0.2s ease",
-              padding: 0,
+              color: "rgba(255,255,255,0.65)",
+              transition: "color 0.2s ease, transform 0.2s ease",
+              padding: "4px 0",
+              position: "relative" as const,
             }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.color = "#fff"; }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.72)"; }}
+            onMouseEnter={(e) => {
+              const el = e.currentTarget as HTMLButtonElement;
+              el.style.color = "#FF7A00";
+              el.style.transform = "translateY(-1px)";
+              el.style.textShadow = "0 0 16px rgba(255,122,0,0.5)";
+            }}
+            onMouseLeave={(e) => {
+              const el = e.currentTarget as HTMLButtonElement;
+              el.style.color = "rgba(255,255,255,0.65)";
+              el.style.transform = "translateY(0)";
+              el.style.textShadow = "none";
+            }}
           >
             {label}
           </button>
         ))}
       </div>
 
-      {/* CTA pill */}
+      {/* CTA */}
       <button
         data-testid="button-explore-systems"
         style={{
-          background: "transparent",
-          border: "1px solid rgba(255,255,255,0.18)",
+          background: "linear-gradient(135deg, rgba(255,122,0,0.18), rgba(255,179,71,0.06))",
+          border: "1px solid rgba(255,122,0,0.22)",
           borderRadius: "999px",
-          padding: "14px 24px",
+          padding: "13px 24px",
           fontFamily: "'Inter', sans-serif",
           fontSize: "12px",
           fontWeight: 500,
           letterSpacing: "0.12em",
           textTransform: "uppercase",
-          color: "#fff",
+          color: "#FFB347",
           cursor: "pointer",
-          transition: "border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease",
+          backdropFilter: "blur(10px)",
+          transition: "border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease, color 0.25s ease",
         }}
         onMouseEnter={(e) => {
           const el = e.currentTarget as HTMLButtonElement;
-          el.style.borderColor = "rgba(255,255,255,0.55)";
-          el.style.boxShadow = "0 0 20px rgba(255,255,255,0.08)";
-          el.style.transform = "scale(1.02)";
+          el.style.borderColor = "rgba(255,122,0,0.55)";
+          el.style.boxShadow = "0 0 24px rgba(255,122,0,0.22)";
+          el.style.transform = "scale(1.03)";
+          el.style.color = "#FF7A00";
         }}
         onMouseLeave={(e) => {
           const el = e.currentTarget as HTMLButtonElement;
-          el.style.borderColor = "rgba(255,255,255,0.18)";
+          el.style.borderColor = "rgba(255,122,0,0.22)";
           el.style.boxShadow = "none";
           el.style.transform = "scale(1)";
+          el.style.color = "#FFB347";
         }}
         onClick={() => {
           const s2 = document.querySelector(".product-section");
