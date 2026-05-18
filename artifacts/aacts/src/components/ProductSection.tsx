@@ -1,156 +1,213 @@
-import React, { useRef, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import { CinematicCanvas } from "./CinematicCanvas";
 
+const TOTAL_FRAMES = 240;
+const productFrame = (i: number) =>
+  `/frames/product/frame_${String(i).padStart(6, "0")}.jpg`;
+
 interface ProductSectionProps {
-  progress: number;
+  sectionRef: React.RefObject<HTMLElement | null>;
+  progressRef: React.MutableRefObject<number>;
 }
 
-export const ProductSection: React.FC<ProductSectionProps> = ({ progress }) => {
+export function ProductSection({ sectionRef, progressRef }: ProductSectionProps) {
   const seg1Ref = useRef<HTMLDivElement>(null);
   const seg2Ref = useRef<HTMLDivElement>(null);
-  
   const f1Ref = useRef<HTMLLIElement>(null);
   const f2Ref = useRef<HTMLLIElement>(null);
   const f3Ref = useRef<HTMLLIElement>(null);
   const f4Ref = useRef<HTMLLIElement>(null);
-
-  const productFrame = (i: number) => `/frames/product/frame_${String(i).padStart(6, '0')}.jpg`;
+  const rafRef = useRef(0);
 
   useEffect(() => {
-    if (seg1Ref.current) {
-      // 0-75% fade in early, stay until 75%, then fade out
-      let opacity = 0;
-      let x = -40;
-      if (progress < 0.1) {
-        opacity = progress / 0.1;
-        x = -40 * (1 - opacity);
-      } else if (progress < 0.65) {
-        opacity = 1;
-        x = 0;
-      } else if (progress < 0.75) {
-        opacity = 1 - (progress - 0.65) / 0.1;
-        x = -40 * (1 - opacity);
-      }
-      seg1Ref.current.style.opacity = opacity.toString();
-      seg1Ref.current.style.transform = `translateX(${x}px)`;
-      seg1Ref.current.style.pointerEvents = opacity > 0 ? "auto" : "none";
-    }
+    const tick = () => {
+      const p = progressRef.current;
 
-    // Stagger features in Seg1
-    const setFeatureStyle = (ref: React.RefObject<HTMLLIElement>, startProg: number) => {
-      if (ref.current) {
-        let opacity = 0;
-        if (progress >= startProg && progress < 0.65) {
-          opacity = Math.min(1, (progress - startProg) / 0.05);
-        } else if (progress >= 0.65 && progress < 0.75) {
-          opacity = 1 - (progress - 0.65) / 0.1;
+      // Segment 1 — left side: full at 0–0.65, fade out 0.65–0.75
+      if (seg1Ref.current) {
+        let op = 1, tx = 0;
+        if (p <= 0.65) {
+          op = 1; tx = 0;
+        } else if (p < 0.75) {
+          op = 1 - (p - 0.65) / 0.1;
+          tx = -50 * (1 - op);
+        } else {
+          op = 0;
         }
-        ref.current.style.opacity = opacity.toString();
-        ref.current.style.transform = `translateX(${20 * (1 - opacity)}px)`;
+        seg1Ref.current.style.opacity = String(Math.max(0, Math.min(1, op)));
+        seg1Ref.current.style.transform = `translateX(${tx}px)`;
+        seg1Ref.current.style.pointerEvents = op > 0.05 ? "auto" : "none";
       }
-    };
-    
-    setFeatureStyle(f1Ref, 0.15);
-    setFeatureStyle(f2Ref, 0.25);
-    setFeatureStyle(f3Ref, 0.35);
-    setFeatureStyle(f4Ref, 0.45);
 
-    if (seg2Ref.current) {
-      // 75-100% fade in from right
-      let opacity = 0;
-      let x = 40;
-      if (progress >= 0.75 && progress < 0.85) {
-        opacity = (progress - 0.75) / 0.1;
-        x = 40 * (1 - opacity);
-      } else if (progress >= 0.85) {
-        opacity = 1;
-        x = 0;
+      // Stagger features
+      const featureStyle = (ref: React.RefObject<HTMLLIElement | null>, start: number) => {
+        if (!ref.current) return;
+        let op = 0;
+        if (p >= start && p < 0.65) {
+          op = Math.min(1, (p - start) / 0.06);
+        } else if (p >= 0.65 && p < 0.75) {
+          op = 1 - (p - 0.65) / 0.1;
+        }
+        op = Math.max(0, Math.min(1, op));
+        ref.current.style.opacity = String(op);
+        ref.current.style.transform = `translateX(${20 * (1 - op)}px)`;
+      };
+      featureStyle(f1Ref, 0.1);
+      featureStyle(f2Ref, 0.22);
+      featureStyle(f3Ref, 0.34);
+      featureStyle(f4Ref, 0.46);
+
+      // Segment 2 — right side: 0.75–1.0
+      if (seg2Ref.current) {
+        let op = 0, tx = 0;
+        if (p >= 0.75 && p < 0.85) {
+          op = (p - 0.75) / 0.1;
+          tx = 60 * (1 - op);
+        } else if (p >= 0.85) {
+          op = 1; tx = 0;
+        }
+        op = Math.max(0, Math.min(1, op));
+        seg2Ref.current.style.opacity = String(op);
+        seg2Ref.current.style.transform = `translateX(${tx}px)`;
+        seg2Ref.current.style.pointerEvents = op > 0.05 ? "auto" : "none";
       }
-      seg2Ref.current.style.opacity = opacity.toString();
-      seg2Ref.current.style.transform = `translateX(${x}px)`;
-      seg2Ref.current.style.pointerEvents = opacity > 0 ? "auto" : "none";
+
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    // Start segment 1 visible
+    if (seg1Ref.current) {
+      seg1Ref.current.style.opacity = "1";
+      seg1Ref.current.style.transform = "translateX(0px)";
+      seg1Ref.current.style.pointerEvents = "auto";
     }
-  }, [progress]);
+
+    tick();
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [progressRef]);
 
   return (
-    <section className="relative w-full h-[700vh]">
-      <div className="sticky top-0 w-full h-[100vh] overflow-hidden">
+    <section
+      ref={sectionRef as React.RefObject<HTMLElement>}
+      className="product-section relative w-full h-[700vh]"
+    >
+      <div className="sticky top-0 w-full overflow-hidden" style={{ height: "100vh" }}>
         <CinematicCanvas
-          progress={progress}
-          totalFrames={240}
+          progressRef={progressRef}
+          totalFrames={TOTAL_FRAMES}
           frameUrl={productFrame}
           id="product-canvas"
         />
 
-        {/* Overlay Grid Container */}
-        <div className="absolute inset-0 pointer-events-none flex items-center px-12 md:px-24">
-          
+        {/* Dark gradient overlays */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, transparent 25%, rgba(0,0,0,0.6) 100%)",
+          }}
+        />
+        <div
+          className="absolute bottom-0 left-0 right-0 pointer-events-none"
+          style={{
+            height: "30%",
+            background: "linear-gradient(to top, #000 0%, transparent 100%)",
+          }}
+        />
+
+        {/* Content overlays */}
+        <div className="absolute inset-0 pointer-events-none flex items-center px-10 md:px-20">
+
           {/* Segment 1: Left */}
-          <div 
+          <div
             ref={seg1Ref}
-            className="w-full md:w-1/3 glass-panel p-8"
-            style={{ opacity: 0 }}
+            className="w-full md:w-2/5 glass-panel p-8"
+            style={{ opacity: 1 }}
           >
-            <h2 className="font-display text-5xl font-bold mb-4 text-glow text-primary">AACTS® 3000</h2>
-            <p className="text-lg text-white/80 font-light mb-4">
-              The AACTS® 3000 is an advanced detection system built for the most demanding security environments.
+            <h2 className="font-display text-5xl md:text-6xl font-bold mb-4 text-primary text-glow-primary">
+              AACTS® 3000
+            </h2>
+            <p className="text-lg text-white/80 font-light mb-3 leading-relaxed">
+              The AACTS® 3000 is an advanced detection system built for the most demanding
+              security environments.
             </p>
-            <p className="text-md text-white/60 font-light mb-8">
-              Deployed in high-risk settings, it excels in providing superior sampling and analytical capabilities.
+            <p className="text-base text-white/60 font-light mb-8 leading-relaxed">
+              Deployed in high-risk settings, it excels in providing superior sampling and
+              analytical capabilities.
             </p>
-            
-            <ul className="space-y-6 text-sm md:text-base font-medium text-white/90 uppercase tracking-widest">
-              <li ref={f1Ref} className="flex items-center gap-4">
-                <div className="w-1.5 h-1.5 bg-primary rounded-full shadow-[0_0_10px_rgba(0,191,255,1)]"></div>
+            <ul className="space-y-5 text-sm md:text-base font-medium text-white/90 uppercase tracking-widest">
+              <li ref={f1Ref} className="flex items-center gap-4" style={{ opacity: 0 }}>
+                <div className="w-2 h-2 flex-shrink-0 bg-primary rounded-full" style={{ boxShadow: "0 0 12px rgba(0,191,255,1)" }} />
                 High-precision sampling and real-time analysis
               </li>
-              <li ref={f2Ref} className="flex items-center gap-4">
-                <div className="w-1.5 h-1.5 bg-primary rounded-full shadow-[0_0_10px_rgba(0,191,255,1)]"></div>
+              <li ref={f2Ref} className="flex items-center gap-4" style={{ opacity: 0 }}>
+                <div className="w-2 h-2 flex-shrink-0 bg-primary rounded-full" style={{ boxShadow: "0 0 12px rgba(0,191,255,1)" }} />
                 Integrated Ion Mobility Spectrometry (IMS)
               </li>
-              <li ref={f3Ref} className="flex items-center gap-4">
-                <div className="w-1.5 h-1.5 bg-primary rounded-full shadow-[0_0_10px_rgba(0,191,255,1)]"></div>
+              <li ref={f3Ref} className="flex items-center gap-4" style={{ opacity: 0 }}>
+                <div className="w-2 h-2 flex-shrink-0 bg-primary rounded-full" style={{ boxShadow: "0 0 12px rgba(0,191,255,1)" }} />
                 Dynamic Detection Mode Switching (DDMS)
               </li>
-              <li ref={f4Ref} className="flex items-center gap-4">
-                <div className="w-1.5 h-1.5 bg-primary rounded-full shadow-[0_0_10px_rgba(0,191,255,1)]"></div>
+              <li ref={f4Ref} className="flex items-center gap-4" style={{ opacity: 0 }}>
+                <div className="w-2 h-2 flex-shrink-0 bg-primary rounded-full" style={{ boxShadow: "0 0 12px rgba(0,191,255,1)" }} />
                 Robust environmental architecture
               </li>
             </ul>
           </div>
 
           {/* Segment 2: Right */}
-          <div 
+          <div
             ref={seg2Ref}
-            className="w-full md:w-1/3 ml-auto glass-panel p-10 space-y-12"
+            className="w-full md:w-2/5 ml-auto glass-panel p-10 space-y-10"
             style={{ opacity: 0 }}
           >
             <div>
-              <h3 className="font-display text-3xl font-bold mb-2 text-glow">Ion Mobility Spectrometry (IMS)</h3>
-              <p className="text-white/70 font-light leading-relaxed">Advanced IMS enables precise fast-switching threat detection capabilities.</p>
+              <h3 className="font-display text-3xl font-bold mb-3 text-glow">
+                Ion Mobility Spectrometry (IMS)
+              </h3>
+              <p className="text-white/70 font-light leading-relaxed">
+                Advanced IMS enables precise fast-switching threat detection capabilities.
+              </p>
             </div>
-            
             <div className="h-px w-full bg-white/10 relative">
-              <div className="absolute top-0 left-0 w-1/4 h-full bg-primary/50 shadow-[0_0_10px_rgba(0,191,255,0.5)]"></div>
+              <div
+                className="absolute top-0 left-0 h-full"
+                style={{
+                  width: "30%",
+                  background: "rgba(0,191,255,0.5)",
+                  boxShadow: "0 0 8px rgba(0,191,255,0.4)",
+                }}
+              />
             </div>
-
             <div>
-              <h3 className="font-display text-3xl font-bold mb-2 text-glow">Real-Time Metrics Monitoring</h3>
-              <p className="text-white/70 font-light leading-relaxed">Ensures continuous monitoring and rapid threat analysis.</p>
+              <h3 className="font-display text-3xl font-bold mb-3 text-glow">
+                Real-Time Metrics Monitoring
+              </h3>
+              <p className="text-white/70 font-light leading-relaxed">
+                Ensures continuous monitoring and rapid threat analysis.
+              </p>
             </div>
-
             <div className="h-px w-full bg-white/10 relative">
-              <div className="absolute top-0 left-0 w-1/4 h-full bg-primary/50 shadow-[0_0_10px_rgba(0,191,255,0.5)]"></div>
+              <div
+                className="absolute top-0 left-0 h-full"
+                style={{
+                  width: "30%",
+                  background: "rgba(0,191,255,0.5)",
+                  boxShadow: "0 0 8px rgba(0,191,255,0.4)",
+                }}
+              />
             </div>
-
             <div>
-              <h3 className="font-display text-3xl font-bold mb-2 text-glow">Onboard Diagnostics</h3>
-              <p className="text-white/70 font-light leading-relaxed">Built-in diagnostics minimize operational downtime.</p>
+              <h3 className="font-display text-3xl font-bold mb-3 text-glow">
+                Onboard Diagnostics
+              </h3>
+              <p className="text-white/70 font-light leading-relaxed">
+                Built-in diagnostics minimize operational downtime.
+              </p>
             </div>
           </div>
-
         </div>
       </div>
     </section>
   );
-};
+}

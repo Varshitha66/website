@@ -1,119 +1,125 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, type MutableRefObject } from "react";
 
 interface CinematicCanvasProps {
-  progress: number;
+  progressRef: MutableRefObject<number>;
   totalFrames: number;
   frameUrl: (index: number) => string;
-  className?: string;
   id?: string;
 }
 
-export const CinematicCanvas: React.FC<CinematicCanvasProps> = ({
-  progress,
-  totalFrames,
-  frameUrl,
-  className = "",
-  id
-}) => {
+function drawCover(
+  img: HTMLImageElement,
+  canvas: HTMLCanvasElement,
+  ctx: CanvasRenderingContext2D
+) {
+  const cw = canvas.width;
+  const ch = canvas.height;
+  const iw = img.naturalWidth || img.width;
+  const ih = img.naturalHeight || img.height;
+  if (!iw || !ih) return;
+  const canvasRatio = cw / ch;
+  const imgRatio = iw / ih;
+  let drawW: number, drawH: number, ox: number, oy: number;
+  if (canvasRatio > imgRatio) {
+    drawW = cw;
+    drawH = cw / imgRatio;
+    ox = 0;
+    oy = (ch - drawH) / 2;
+  } else {
+    drawW = ch * imgRatio;
+    drawH = ch;
+    ox = (cw - drawW) / 2;
+    oy = 0;
+  }
+  ctx.drawImage(img, ox, oy, drawW, drawH);
+}
+
+export function CinematicCanvas({ progressRef, totalFrames, frameUrl, id }: CinematicCanvasProps) {
+  if (!progressRef) throw new Error("CinematicCanvas: progressRef is required");
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const framesRef = useRef<(HTMLImageElement | null)[]>(new Array(totalFrames).fill(null));
-  const [loaded, setLoaded] = useState(false);
+  const framesRef = useRef<(HTMLImageElement | null)[]>(Array(totalFrames).fill(null));
+  const currentFrameRef = useRef(0);
+  const rafRef = useRef(0);
 
   useEffect(() => {
-    const img = new Image();
-    img.src = frameUrl(0);
-    img.onload = () => {
-      framesRef.current[0] = img;
-      setLoaded(true);
-      renderFrame(0);
-    };
-
-    let frameToLoad = 1;
-    let rIC: number;
-
-    const loadChunk = (deadline: IdleDeadline) => {
-      while (deadline.timeRemaining() > 0 && frameToLoad < totalFrames) {
-        const i = frameToLoad;
-        const image = new Image();
-        image.src = frameUrl(i);
-        image.onload = () => {
-          framesRef.current[i] = image;
-        };
-        frameToLoad++;
-      }
-      
-      if (frameToLoad < totalFrames) {
-        const reqIdle = window.requestIdleCallback || ((cb: any) => setTimeout(() => cb({ timeRemaining: () => 1 }), 1));
-        rIC = reqIdle(loadChunk);
-      }
-    };
-
-    const startReqIdle = window.requestIdleCallback || ((cb: any) => setTimeout(() => cb({ timeRemaining: () => 1 }), 1));
-    rIC = startReqIdle(loadChunk);
-
-    return () => {
-      if (window.cancelIdleCallback) {
-        window.cancelIdleCallback(rIC);
-      } else {
-        clearTimeout(rIC);
-      }
-    };
-  }, [totalFrames, frameUrl]);
-
-  useEffect(() => {
-    const resizeCanvas = () => {
-      if (!canvasRef.current) return;
-      const canvas = canvasRef.current;
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      renderFrame(Math.min(totalFrames - 1, Math.floor(progress * totalFrames)));
-    };
-
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-    return () => window.removeEventListener("resize", resizeCanvas);
-  }, []);
-
-  const renderFrame = (index: number) => {
-    if (!canvasRef.current) return;
     const canvas = canvasRef.current;
+    if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;
 
-    const img = framesRef.current[index] || framesRef.current[0];
-    if (!img) return;
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const img = framesRef.current[Math.round(currentFrameRef.current)];
+      if (img) drawCover(img, canvas, ctx);
+    };
+    resize();
+    window.addEventListener("resize", resize);
 
-    const canvasRatio = canvas.width / canvas.height;
-    const imgRatio = img.width / img.height;
-
-    let drawW, drawH, offsetX, offsetY;
-
-    if (canvasRatio > imgRatio) {
-      drawW = canvas.width;
-      drawH = canvas.width / imgRatio;
-      offsetX = 0;
-      offsetY = (canvas.height - drawH) / 2;
-    } else {
-      drawW = canvas.height * imgRatio;
-      drawH = canvas.height;
-      offsetX = (canvas.width - drawW) / 2;
-      offsetY = 0;
+    // Preload first 20 frames immediately
+    const EAGER = Math.min(20, totalFrames);
+    let eagerLoaded = 0;
+    for (let i = 0; i < EAGER; i++) {
+      const idx = i;
+      const img = new Image();
+      img.onload = () => {
+        framesRef.current[idx] = img;
+        eagerLoaded++;
+        if (idx === 0) drawCover(img, canvas, ctx);
+      };
+      img.src = frameUrl(i);
     }
 
-    ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
-  };
+    // Background load remaining via requestIdleCallback
+    let nextBg = EAGER;
+    const ric = (window as any).requestIdleCallback
+      ? (cb: IdleRequestCallback) => (window as any).requestIdleCallback(cb)
+      : (cb: IdleRequestCallback) =>
+          setTimeout(() => cb({ timeRemaining: () => 50, didTimeout: false } as IdleDeadline), 16);
 
-  useEffect(() => {
-    const frameIndex = Math.min(totalFrames - 1, Math.max(0, Math.floor(progress * totalFrames)));
-    renderFrame(frameIndex);
-  }, [progress, totalFrames]);
+    const loadChunk = (deadline: IdleDeadline) => {
+      while (deadline.timeRemaining() > 2 && nextBg < totalFrames) {
+        const i = nextBg;
+        const img = new Image();
+        img.onload = () => { framesRef.current[i] = img; };
+        img.src = frameUrl(i);
+        nextBg++;
+      }
+      if (nextBg < totalFrames) ric(loadChunk);
+    };
+    ric(loadChunk);
+
+    // Continuous render loop — runs forever, reads progressRef each frame
+    const render = () => {
+      const target = (progressRef.current ?? 0) * (totalFrames - 1);
+      currentFrameRef.current += (target - currentFrameRef.current) * 0.1;
+      const idx = Math.max(0, Math.min(totalFrames - 1, Math.round(currentFrameRef.current)));
+
+      // Fallback to closest loaded frame if target isn't loaded yet
+      let img = framesRef.current[idx];
+      if (!img) {
+        for (let offset = 1; offset < 20; offset++) {
+          img = framesRef.current[idx - offset] || framesRef.current[idx + offset] || null;
+          if (img) break;
+        }
+      }
+      if (img) drawCover(img, canvas, ctx);
+
+      rafRef.current = requestAnimationFrame(render);
+    };
+    render();
+
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      window.removeEventListener("resize", resize);
+    };
+  }, [totalFrames, frameUrl]);
 
   return (
     <canvas
       id={id}
       ref={canvasRef}
-      className={`absolute inset-0 w-full h-full object-cover ${className}`}
-      style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.5s ease-in-out' }}
+      style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
     />
   );
-};
+}

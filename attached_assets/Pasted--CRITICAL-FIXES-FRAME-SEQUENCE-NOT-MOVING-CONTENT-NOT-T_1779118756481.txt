@@ -1,0 +1,453 @@
+# CRITICAL FIXES — FRAME SEQUENCE NOT MOVING + CONTENT NOT TRIGGERING
+
+Modify the previous implementation with these IMPORTANT fixes.
+
+The current issue happens because:
+
+* the canvas is rendering only once
+* frames are not updating continuously during scroll
+* render loop is disconnected from scroll progression
+* content trigger logic is not synchronized properly
+* the sticky section is not calculating progress correctly
+
+This MUST be fixed.
+
+The result should feel like:
+
+* Apple AirPods cinematic sequence
+* real moving video
+* continuous frame playback
+* smooth cinematic progression
+
+NOT:
+a fixed image slideshow.
+
+---
+
+# CRITICAL FIX 1 — CONTINUOUS FRAME RENDER LOOP
+
+IMPORTANT:
+
+DO NOT render frames only on scroll events.
+
+That causes:
+
+* frame freezing
+* laggy updates
+* inconsistent rendering
+* stuck images
+
+Instead:
+
+Use a continuous:
+
+```js
+requestAnimationFrame(render)
+```
+
+loop.
+
+The render loop must ALWAYS run.
+
+---
+
+# CORRECT FRAME SYSTEM
+
+Create:
+
+```js
+let currentFrame = 0
+let targetFrame = 0
+```
+
+On scroll:
+ONLY update:
+
+```js
+targetFrame
+```
+
+DO NOT directly render on scroll.
+
+---
+
+# SMOOTH FRAME INTERPOLATION
+
+IMPORTANT:
+
+Smoothly interpolate frames.
+
+Use:
+
+```js
+currentFrame += (targetFrame - currentFrame) * 0.1
+```
+
+This creates:
+
+* cinematic smoothness
+* inertia
+* continuous playback feel
+
+Without this:
+the sequence feels jumpy.
+
+---
+
+# CORRECT RENDER LOOP
+
+Use:
+
+```js
+function render() {
+  currentFrame += (targetFrame - currentFrame) * 0.1
+
+  const frameIndex = Math.round(currentFrame)
+
+  const image = images[frameIndex]
+
+  if (image) {
+    context.clearRect(0, 0, canvas.width, canvas.height)
+    context.drawImage(image, 0, 0, canvas.width, canvas.height)
+  }
+
+  requestAnimationFrame(render)
+}
+
+render()
+```
+
+IMPORTANT:
+
+The render loop MUST run continuously forever.
+
+This is what creates:
+real moving cinematic playback.
+
+---
+
+# CRITICAL FIX 2 — CORRECT SCROLL PROGRESS CALCULATION
+
+The current issue likely comes from:
+incorrect sticky progress calculations.
+
+Use THIS exact logic:
+
+```js
+const rect = section.getBoundingClientRect()
+
+const progress = Math.min(
+  Math.max(
+    -rect.top / (section.offsetHeight - window.innerHeight),
+    0
+  ),
+  1
+)
+```
+
+This gives:
+proper normalized progress:
+
+```js
+0 → 1
+```
+
+across the ENTIRE sticky section.
+
+---
+
+# CRITICAL FIX 3 — MAP SCROLL TO TARGET FRAME
+
+Use:
+
+```js
+targetFrame = progress * (totalFrames - 1)
+```
+
+DO NOT:
+round too early.
+
+BAD:
+
+```js
+Math.floor(progress * totalFrames)
+```
+
+This causes:
+frame stepping.
+
+Use floating interpolation first.
+
+---
+
+# CRITICAL FIX 4 — CONTENT TRIGGERS MUST USE PROGRESS
+
+DO NOT trigger content using:
+scrollY values.
+
+Instead:
+
+Use normalized progress:
+
+```js
+0 → 1
+```
+
+for each section.
+
+---
+
+# SECTION 1 CONTENT TRIGGERS
+
+Use:
+
+```js
+if (progress < 0.33) {
+  // Scene 1
+}
+
+else if (progress < 0.66) {
+  // Scene 2
+}
+
+else {
+  // Scene 3
+}
+```
+
+This synchronizes:
+
+* content
+* frame progression
+* cinematic storytelling
+
+---
+
+# CRITICAL FIX 5 — STICKY CONTAINER STRUCTURE
+
+The sticky structure MUST be:
+
+```html
+<section class="scroll-section">
+
+  <div class="sticky-wrapper">
+
+    <canvas></canvas>
+
+    <div class="content-layer">
+      ...
+    </div>
+
+  </div>
+
+</section>
+```
+
+---
+
+# REQUIRED CSS
+
+```css
+.scroll-section {
+  position: relative;
+  height: 800vh;
+}
+
+.sticky-wrapper {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+```
+
+WITHOUT THIS:
+the frame sequence breaks.
+
+---
+
+# CRITICAL FIX 6 — CANVAS INTERNAL RESOLUTION
+
+IMPORTANT:
+
+The canvas internal size MUST match viewport.
+
+Use:
+
+```js
+canvas.width = window.innerWidth
+canvas.height = window.innerHeight
+```
+
+on:
+
+* initial load
+* resize
+
+WITHOUT THIS:
+frames render incorrectly.
+
+---
+
+# CRITICAL FIX 7 — DRAW IMAGE FULLSCREEN
+
+Use:
+
+```js
+context.drawImage(
+  image,
+  0,
+  0,
+  canvas.width,
+  canvas.height
+)
+```
+
+This ensures:
+
+* fullscreen cinematic rendering
+* smooth scaling
+* proper viewport coverage
+
+---
+
+# CRITICAL FIX 8 — PRELOAD ENOUGH INITIAL FRAMES
+
+IMPORTANT:
+
+If only frame 1 loads:
+the sequence appears frozen.
+
+You MUST preload:
+FIRST 20 FRAMES immediately.
+
+Then:
+background load remaining frames.
+
+---
+
+# CORRECT PRELOAD STRATEGY
+
+Immediately preload:
+
+```js
+0 → 20
+```
+
+Then:
+
+```js
+requestIdleCallback(loadRemainingFrames)
+```
+
+for the rest.
+
+This ensures:
+
+* smooth initial playback
+* no frozen beginning
+
+---
+
+# CRITICAL FIX 9 — CONTENT MUST BE VISIBLE IMMEDIATELY
+
+At initial viewport:
+the user must instantly see:
+
+* moving cinematic frame sequence
+* highlighted content overlay
+* immersive storytelling
+
+DO NOT:
+wait for scroll before showing content.
+
+---
+
+# INITIAL CONTENT STATE
+
+Immediately visible:
+
+# Threats evolve faster than traditional systems.
+
+Subtext:
+
+“Chemical threats spread rapidly across critical infrastructure…”
+
+CTA button visible immediately.
+
+The first frames should already animate subtly during scroll.
+
+---
+
+# CRITICAL FIX 10 — ADD PARALLAX MOTION
+
+The reason it feels static:
+everything moves together.
+
+Add layered motion.
+
+---
+
+# REQUIRED PARALLAX
+
+Canvas:
+
+```css
+transform: scale(1.08);
+```
+
+Overlay:
+
+```css
+translateY(-10%)
+```
+
+Text:
+
+```css
+translateY(-35%)
+```
+
+Smoke:
+
+```css
+translateY(-20%)
+```
+
+This creates:
+
+* cinematic depth
+* immersive movement
+* dynamic storytelling
+
+---
+
+# FINAL EXPERIENCE GOAL
+
+The user should feel:
+
+they are controlling a REAL cinematic moving sequence.
+
+NOT:
+scrolling through static images.
+
+The frame sequence should:
+
+* continuously evolve
+* interpolate smoothly
+* feel like real playback
+* maintain cinematic motion continuity
+
+The content transitions should:
+
+* synchronize perfectly
+* trigger smoothly
+* feel immersive
+* evolve naturally with the moving frames.
